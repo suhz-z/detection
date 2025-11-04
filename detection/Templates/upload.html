@@ -1,0 +1,12 @@
+<form method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+  <input type="file" name="video_file" accept="video/*" required>
+  <button type="submit">Process Video</button>
+</form>
+
+{% if processed %}
+  <h3>Processed Output</h3>
+  <video width="640" height="480" controls>
+    <source src="{{ processed }}" type="video/mp4">
+  </video>
+{% endif %}
